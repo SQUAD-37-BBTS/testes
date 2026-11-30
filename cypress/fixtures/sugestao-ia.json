@@ -1,0 +1,12 @@
+{
+  "origem": "ia",
+  "modelo": "gemini-flash-lite-latest",
+  "sugestoes": {
+    "usa_ia": { "valor": true, "justificativa": "A descrição cita um modelo de machine learning." },
+    "usa_modelo_fundacional": { "valor": false, "justificativa": "Não há menção a modelo fundacional." },
+    "usa_dados_pessoais": { "valor": true, "justificativa": "Processa solicitações de clientes." },
+    "interage_com_cliente_final": { "valor": false, "justificativa": "Atua apenas na triagem interna." },
+    "decisao_automatizada": { "valor": true, "justificativa": "Define a prioridade automaticamente." },
+    "supervisao_humana": { "valor": true, "justificativa": "A fila é tratada por atendentes." }
+  }
+}

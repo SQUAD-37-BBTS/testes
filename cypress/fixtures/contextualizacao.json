@@ -1,0 +1,18 @@
+{
+  "respostas": {
+    "usa_ia": true,
+    "usa_modelo_fundacional": false,
+    "usa_dados_pessoais": true,
+    "interage_com_cliente_final": false,
+    "decisao_automatizada": true,
+    "supervisao_humana": true,
+    "origens": {
+      "usa_ia": "usuario",
+      "usa_modelo_fundacional": "usuario",
+      "usa_dados_pessoais": "usuario",
+      "interage_com_cliente_final": "usuario",
+      "decisao_automatizada": "usuario",
+      "supervisao_humana": "usuario"
+    }
+  }
+}

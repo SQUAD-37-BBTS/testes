@@ -1,0 +1,7 @@
+{
+  "tipo_componente": "Modelo de ML",
+  "descricao": "Modelo de machine learning que classifica solicitações de clientes por assunto e prioridade para a fila de atendimento.",
+  "objetivo": "Reduzir o tempo de triagem das solicitações.",
+  "criticidade": "Alta",
+  "usa_cloud": "Sim"
+}

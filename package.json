@@ -1,0 +1,14 @@
+{
+  "name": "testes-orion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testes E2E do projeto Orion com Cypress",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:mobile": "cypress run --spec cypress/e2e/CT10-*.cy.js"
+  },
+  "devDependencies": {
+    "cypress": "^15.0.0"
+  }
+}
