@@ -87,15 +87,29 @@ Cypress.Commands.add('criarAtivoViaApi', (perfil = 'USUARIO', dados = {}) =>
     }),
 )
 
+/**
+ * Opções visíveis do SelectField aberto.
+ * O Base UI renderiza a lista em um portal no <body>, fora do [role="dialog"]: buscar a partir
+ * do body faz a busca funcionar também dentro de .within(). Listas de selects já fechados
+ * continuam no DOM (ocultas), por isso só as opções visíveis contam.
+ */
+const opcoesVisiveis = () =>
+  cy.document({ log: false }).its('body', { log: false }).find('[role="option"]:visible')
+
 /** Seleciona uma opção em um SelectField do app (Base UI: não é um <select> nativo). */
 Cypress.Commands.add('selecionar', (id, opcao) => {
+  const texto = new RegExp(`^\\s*${escaparRegex(opcao)}\\s*$`)
   cy.get(`#${id}`).click()
-  cy.contains('[role="option"]', new RegExp(`^\\s*${escaparRegex(opcao)}\\s*$`)).click()
+  opcoesVisiveis()
+    .filter((_, el) => texto.test(el.textContent))
+    .should('have.length', 1)
+    .click()
   cy.get(`#${id}`).should('contain.text', opcao)
 })
 
 /** Seleciona a primeira opção disponível de um SelectField. */
 Cypress.Commands.add('selecionarPrimeira', (id) => {
   cy.get(`#${id}`).click()
-  cy.get('[role="option"]').first().click()
+  opcoesVisiveis().first().click()
+  cy.get(`#${id}`).should('not.contain.text', 'Selecione')
 })
